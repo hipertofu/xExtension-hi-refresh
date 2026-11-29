@@ -543,11 +543,38 @@ final class HiRefreshExtension extends Minz_Extension {
 		if ($user === '' || !FreshRSS_user_Controller::checkUsername($user)) {
 			return '';
 		}
-		$dir = USERS_PATH . '/' . $user . '/extensions/' . $this->getName();
+		// FreshRSS's own folder for the extension's files (named after the entrypoint, e.g. "HiRefresh").
+		$dir = $this->getExtensionUserPath();
 		if (!is_dir($dir)) {
 			@mkdir($dir, 0770, true);
 		}
+		self::mergeOldDir(USERS_PATH . '/' . $user . '/extensions/' . $this->getName(), $dir);
 		return $dir . '/' . $file;
+	}
+
+	/**
+	 * Versions up to 1.1.0 wrote into a folder named after the extension ("hi-refresh"), which FreshRSS
+	 * tries to move on every request. Moves its newer files into the right folder, then removes it.
+	 */
+	private static function mergeOldDir(string $old, string $new): void {
+		static $done = [];
+		if (isset($done[$old]) || $old === $new || !is_dir($old)) {
+			return;
+		}
+		$done[$old] = true;
+		foreach (scandir($old) ?: [] as $name) {
+			$from = $old . '/' . $name;
+			if ($name === '.' || $name === '..' || !is_file($from)) {
+				continue;
+			}
+			$to = $new . '/' . $name;
+			if (!is_file($to) || (int)@filemtime($from) > (int)@filemtime($to)) {
+				@rename($from, $to);
+			} else {
+				@unlink($from);
+			}
+		}
+		@rmdir($old);
 	}
 
 	/** @return array<string,mixed> */
@@ -556,7 +583,18 @@ final class HiRefreshExtension extends Minz_Extension {
 		if ($file === '' || !is_file($file)) {
 			return [];
 		}
-		$state = json_decode(@file_get_contents($file) ?: '', true);
+		// Shared lock: updateState() empties then rewrites the file under an exclusive one.
+		$handle = @fopen($file, 'r');
+		if ($handle === false) {
+			return [];
+		}
+		$content = '';
+		if (flock($handle, LOCK_SH)) {
+			$content = stream_get_contents($handle) ?: '';
+			flock($handle, LOCK_UN);
+		}
+		fclose($handle);
+		$state = json_decode($content, true);
 		return is_array($state) ? self::stringKeys($state) : [];
 	}
 
