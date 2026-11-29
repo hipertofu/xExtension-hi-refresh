@@ -10,6 +10,13 @@
 	line-height: 1.6;
 }
 
+.hi-refresh .hir-rules {
+	width: 100%;
+	max-width: 40em;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.9em;
+}
+
 .hi-refresh .hir-url {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 0.85em;

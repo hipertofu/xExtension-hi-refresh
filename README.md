@@ -15,6 +15,9 @@ Made for shared hosting where cron is not available, and also useful with a real
 - **A real cron still works**: runs made by FreshRSS’s `actualize_script.php` show up in the log too.
 - **Adaptive pace per feed**: a feed is checked as often as it publishes on average, between the minimum set in FreshRSS (*Archiving → Do not refresh more than once every*) and a maximum you choose (24 h by default). Feeds with their own refresh rate keep it; muted feeds are left alone.
 - **Polite**: feeds in error for longer than the maximum wait are treated as dead and checked at that rate; a site that answered `Retry-After` is not called again before the date it gave.
+- **Feeds you read first**: when a run cannot do everything, the feeds whose articles you read most go first; a feed none of whose latest articles you read is checked half as often.
+- **Limits per site**: rules such as `reddit.com 60` leave some seconds between two requests to a site and its subdomains. A background run waits up to 10 seconds when it has time; otherwise the feed simply goes to the next run, without being marked in error.
+- **Quiet hours**: a range of hours (in your FreshRSS timezone) during which neither visits nor the URL start a refresh.
 - **Bounded runs**: at most N feeds and N seconds per run (15 feeds, 25 s by default), with a lock so that two runs never overlap. The remaining feeds go to the next run.
 - **Status page**: last run, last call of the URL, the last 30 runs, and every feed with its pace, last update, next check and state.
 - Your other extensions (auto-tagging, etc.) run during these refreshes as usual.
@@ -41,7 +44,7 @@ Tested with FreshRSS 1.30.4 (PHP 8.1+).
 
 ### Credits
 
-The adaptive pace follows the idea of [FreshRSS-AutoTTL](https://github.com/mgnsk/FreshRSS-AutoTTL). Refreshing during visits was inspired by [Auto Refresh](https://github.com/Eisa01/FreshRSS---Auto-Refresh-Extension) and [SilentRefresh](https://github.com/featurecreep-cron/freshrss-extensions/tree/main/xExtension-SilentRefresh). No code was copied.
+The adaptive pace follows the idea of [FreshRSS-AutoTTL](https://github.com/mgnsk/FreshRSS-AutoTTL). Refreshing during visits was inspired by [Auto Refresh](https://github.com/Eisa01/FreshRSS---Auto-Refresh-Extension) and [SilentRefresh](https://github.com/featurecreep-cron/freshrss-extensions/tree/main/xExtension-SilentRefresh), and the site rules by [Site Rate Limits](https://github.com/shcheglovnd/FreshRSS-xExtension-SiteRateLimits). No code was copied.
 
 ## Français
 
@@ -56,6 +59,9 @@ Pensée pour les hébergements mutualisés sans cron, utile aussi avec un vrai c
 - **Un vrai cron marche toujours** : les passages faits par `actualize_script.php` de FreshRSS apparaissent aussi dans le journal.
 - **Rythme adapté à chaque flux** : un flux est vérifié aussi souvent qu’il publie en moyenne, entre le minimum réglé dans FreshRSS (*Archivage → Ne pas actualiser plus d’une fois par*) et un maximum que tu choisis (24 h par défaut). Les flux qui ont leur propre fréquence la gardent ; les flux en sourdine sont laissés tranquilles.
 - **Poli** : un flux en erreur depuis plus longtemps que l’attente maximale est considéré comme mort et vérifié à ce rythme ; un site qui a répondu `Retry-After` n’est pas rappelé avant la date indiquée.
+- **Priorité aux flux que tu lis** : quand un passage ne peut pas tout faire, les flux dont tu lis le plus d’articles passent en premier ; un flux dont tu n’as lu aucun des derniers articles est vérifié deux fois moins souvent.
+- **Limites par site** : des règles comme `reddit.com 60` laissent quelques secondes entre deux requêtes vers un site et ses sous-domaines. Un passage en arrière-plan attend jusqu’à 10 secondes s’il a le temps ; sinon le flux passe simplement au passage suivant, sans être mis en erreur.
+- **Heures creuses** : une plage horaire (dans le fuseau de FreshRSS) pendant laquelle ni les visites ni l’URL ne lancent de mise à jour.
 - **Passages bornés** : au plus N flux et N secondes par passage (15 flux, 25 s par défaut), avec un verrou pour que deux passages ne se chevauchent jamais. Les flux restants passent au suivant.
 - **Page d’état** : dernier passage, dernier appel de l’URL, les 30 derniers passages, et chaque flux avec son rythme, sa dernière mise à jour, sa prochaine vérification et son état.
 - Tes autres extensions (étiquetage automatique, etc.) tournent normalement pendant ces mises à jour.
@@ -82,7 +88,7 @@ Testé avec FreshRSS 1.30.4 (PHP 8.1+).
 
 ### Crédits
 
-Le rythme adapté reprend l’idée de [FreshRSS-AutoTTL](https://github.com/mgnsk/FreshRSS-AutoTTL). La mise à jour pendant les visites s’inspire d’[Auto Refresh](https://github.com/Eisa01/FreshRSS---Auto-Refresh-Extension) et de [SilentRefresh](https://github.com/featurecreep-cron/freshrss-extensions/tree/main/xExtension-SilentRefresh). Aucun code n’a été copié.
+Le rythme adapté reprend l’idée de [FreshRSS-AutoTTL](https://github.com/mgnsk/FreshRSS-AutoTTL). La mise à jour pendant les visites s’inspire d’[Auto Refresh](https://github.com/Eisa01/FreshRSS---Auto-Refresh-Extension) et de [SilentRefresh](https://github.com/featurecreep-cron/freshrss-extensions/tree/main/xExtension-SilentRefresh), et les règles par site de [Site Rate Limits](https://github.com/shcheglovnd/FreshRSS-xExtension-SiteRateLimits). Aucun code n’a été copié.
 
 ## License / Licence
 

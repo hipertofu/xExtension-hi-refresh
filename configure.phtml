@@ -41,6 +41,9 @@ $rows = $this->feedRows();
 		<ul class="hir-facts">
 			<li><?= $e($t('last_sweep')) ?> <strong><?= $e($ago($status['last_sweep'])) ?></strong></li>
 			<li><?= $e($t('last_ping')) ?> <strong><?= $e($ago($status['last_ping'])) ?></strong></li>
+			<?php if ($this->inQuietHours()): ?>
+			<li><strong><?= $e($t('quiet_now', sprintf('%02d', $this->quietTo()))) ?></strong></li>
+			<?php endif; ?>
 		</ul>
 		<div class="form-group">
 			<div class="group-controls">
@@ -87,6 +90,45 @@ $rows = $this->feedRows();
 			<div class="group-controls">
 				<input type="number" name="max_ttl" id="hir_max_ttl" min="1" max="168" value="<?= $this->maxTtlHours() ?>" />
 				<p class="help"><?= $e($t('max_ttl_help')) ?></p>
+			</div>
+		</div>
+		<div class="form-group">
+			<div class="group-controls">
+				<label class="checkbox" for="hir_favor_read">
+					<input type="checkbox" name="favor_read" id="hir_favor_read" value="1"<?= $this->favorRead() ? ' checked="checked"' : '' ?> />
+					<?= $e($t('favor_read')) ?>
+				</label>
+				<p class="help"><?= $e($t('favor_read_help')) ?></p>
+			</div>
+		</div>
+	</fieldset>
+
+	<fieldset>
+		<legend><?= $e($t('legend_sites')) ?></legend>
+		<div class="form-group">
+			<label class="group-name" for="hir_site_rules"><?= $e($t('site_rules')) ?></label>
+			<div class="group-controls">
+				<textarea name="site_rules" id="hir_site_rules" class="hir-rules" rows="4" spellcheck="false"><?= $e($this->siteRulesText()) ?></textarea>
+				<p class="help"><?= $e($t('site_rules_help')) ?></p>
+			</div>
+		</div>
+	</fieldset>
+
+	<fieldset>
+		<legend><?= $e($t('legend_quiet')) ?></legend>
+		<div class="form-group">
+			<label class="group-name" for="hir_quiet_from"><?= $e($t('quiet_hours')) ?></label>
+			<div class="group-controls">
+				<?php foreach (['quiet_from' => $this->quietFrom(), 'quiet_to' => $this->quietTo()] as $name => $value): ?>
+				<?php if ($name === 'quiet_to'): ?> <?= $e($t('quiet_to')) ?> <?php endif; ?>
+				<select name="<?= $name ?>" id="hir_<?= $name ?>" aria-label="<?= $e($t($name . '_label')) ?>">
+					<option value="-1"<?= $value < 0 ? ' selected="selected"' : '' ?>>—</option>
+					<?php for ($h = 0; $h < 24; $h++): ?>
+					<option value="<?= $h ?>"<?= $value === $h ? ' selected="selected"' : '' ?>><?= sprintf('%02d:00', $h) ?></option>
+					<?php endfor; ?>
+				</select>
+				<?php endforeach; ?>
+				<p class="help"><?= $e($t('quiet_help', $this->timezoneName())) ?></p>
 			</div>
 		</div>
 	</fieldset>
@@ -192,6 +234,12 @@ $rows = $this->feedRows();
 								echo $e($t('pace_every', $span($row['wait'])));
 								if ($row['mode'] === 'custom') {
 									echo ' <small>(' . $e($t('pace_custom')) . ')</small>';
+								}
+								if ($row['unread']) {
+									echo ' <small>(' . $e($t('pace_unread')) . ')</small>';
+								}
+								if ($row['site'] !== '') {
+									echo ' <small>(' . $e($t('pace_site', $row['site'])) . ')</small>';
 								}
 							}
 						?></td>
