@@ -1,0 +1,25 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Dependencies and tools
+vendor/
+node_modules/
+composer.lock
+package-lock.json
+
+# Local data that must never be published
+*.log
+*.bak
+*.bak.*
+*.tmp
+config.php
+data/
+*.json
+!metadata.json
+!composer.json
+!package.json

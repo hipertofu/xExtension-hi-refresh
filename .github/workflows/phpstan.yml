@@ -1,0 +1,45 @@
+name: PHPStan
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phpstan:
+    # Same check as FreshRSS/Extensions runs on third-party extensions (phpstan-third-party.neon).
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout FreshRSS/Extensions (PHPStan config)
+        uses: actions/checkout@v4
+        with:
+          repository: FreshRSS/Extensions
+          path: Extensions
+          persist-credentials: false
+
+      - name: Checkout FreshRSS
+        uses: actions/checkout@v4
+        with:
+          repository: FreshRSS/FreshRSS
+          path: FreshRSS
+          persist-credentials: false
+
+      - name: Checkout this extension
+        uses: actions/checkout@v4
+        with:
+          path: Extensions/third-party/xExtension-hi-refresh
+          persist-credentials: false
+
+      - name: PHP syntax
+        working-directory: Extensions/third-party
+        run: find . \( -name '*.php' -o -name '*.phtml' \) -print0 | xargs -0 -n1 php -l
+
+      - name: Composer install
+        working-directory: Extensions
+        run: composer install --prefer-dist --no-progress
+
+      - name: PHPStan
+        working-directory: Extensions
+        run: vendor/bin/phpstan analyse -c phpstan-third-party.neon --no-progress third-party/

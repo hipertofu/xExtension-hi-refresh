@@ -1,0 +1,49 @@
+/* hi-refresh settings and status page */
+.hi-refresh .hir-facts {
+	margin: 0 0 1em;
+	padding-left: 1.2em;
+}
+
+.hi-refresh .hir-steps {
+	margin: 0.5em 0 1em;
+	padding-left: 1.6em;
+	line-height: 1.6;
+}
+
+.hi-refresh .hir-url {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.85em;
+}
+
+.hi-refresh .hir-table-wrap {
+	overflow-x: auto;
+}
+
+.hi-refresh .hir-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9em;
+}
+
+.hi-refresh .hir-table th,
+.hi-refresh .hir-table td {
+	padding: 0.35em 0.6em;
+	border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+	text-align: left;
+	vertical-align: top;
+}
+
+.hi-refresh .hir-table th {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.hi-refresh .hir-bad,
+.hi-refresh .hir-state-error,
+.hi-refresh .hir-state-dead {
+	color: #c0392b;
+}
+
+.hi-refresh .hir-state-paused {
+	color: #b9770e;
+}
