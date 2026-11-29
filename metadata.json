@@ -2,7 +2,7 @@
 	"name": "hi-refresh",
 	"author": "hipertofu",
 	"description": "Refreshes feeds without a cron job: during your visits, or from cron-job.org through a secret URL. Each feed is checked about as often as it publishes. — Met à jour les flux sans tâche cron : pendant tes visites, ou depuis cron-job.org via une URL secrète. Chaque flux est vérifié à peu près aussi souvent qu’il publie.",
-	"version": "1.1.1",
+	"version": "1.1.2",
 	"entrypoint": "HiRefresh",
 	"type": "system"
 }

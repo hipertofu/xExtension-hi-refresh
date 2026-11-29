@@ -52,8 +52,4 @@ final class SiteRules {
 		}
 		return $best;
 	}
-
-	public function isEmpty(): bool {
-		return $this->rules === [];
-	}
 }
